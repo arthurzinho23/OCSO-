@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Outagamie Sheriff's County - OCSO</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+    --black:#050505;
+    --bg-dark:#0f0f0f;
+    --gold:#FFD700;
+    --gold-dark:#e6c200;
+    --white:#ffffff;
+    --shadow: rgba(0,0,0,0.6);
+    --hover-shadow: rgba(255,215,0,0.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+    font-family:'Roboto',sans-serif;
+    background:linear-gradient(160deg,#0b0b0b,#050505);
+    color:var(--white);
+    display:flex; 
+    flex-direction:column; 
+    align-items:center; 
+    min-height:100vh; 
+    padding:20px;
+    overflow-x:hidden;
+    animation:fadeIn 1s ease;
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+#btnVoltar{
+    background: var(--gold); 
+    color: var(--black); 
+    border:none; 
+    padding:12px 16px; 
+    border-radius:10px; 
+    font-weight:700; 
+    cursor:pointer; 
+    align-self:flex-start; 
+    margin-bottom:14px; 
+    display:none; 
+    box-shadow:0 4px 18px var(--hover-shadow); 
+    transition:all 0.3s ease;
+}
+#btnVoltar:hover{
+    background:var(--gold-dark); 
+    transform:scale(1.08);
+    box-shadow:0 6px 20px var(--hover-shadow);
+}
+
+#telaInicial{
+    width:100%; 
+    max-width:980px; 
+    min-height:60vh; 
+    display:flex; 
+    flex-direction:column; 
+    justify-content:center; 
+    align-items:center; 
+    gap:16px; 
+    text-align:center; 
+    padding:36px; 
+    border-radius:16px; 
+    background:rgba(255,255,255,0.05); 
+    box-shadow:0 0 35px rgba(255,215,0,0.1),0 14px 40px var(--shadow);
+    animation:fadeInUp 0.8s ease;
+}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+#telaInicial h1{
+    font-size:2.6rem; 
+    letter-spacing:1.2px; 
+    color:var(--gold); 
+    text-shadow:0 0 15px rgba(255,215,0,0.7);
+}
+#telaInicial h2{
+    color:rgba(255,255,255,0.9); 
+    font-weight:500;
+}
+.painel-botoes{
+    display:flex;
+    gap:16px;
+    margin-top:18px;
+    flex-wrap:wrap;
+}
+.painel-botoes button{
+    background:transparent; 
+    border:2px solid var(--gold); 
+    color:var(--gold); 
+    padding:14px 22px; 
+    border-radius:12px; 
+    cursor:pointer; 
+    font-weight:700; 
+    transition:all 0.3s ease, transform 0.3s ease; 
+    box-shadow:0 0 16px rgba(255,215,0,0.2);
+}
+.painel-botoes button:hover{
+    background:var(--gold); 
+    color:var(--black); 
+    transform:translateY(-5px) scale(1.05); 
+    animation:buttonPulse 0.6s ease;
+}
+@keyframes buttonPulse{
+    0%{transform:scale(1)}
+    50%{transform:scale(1.08)}
+    100%{transform:scale(1)}
+}
+
+.container{width:100%; max-width:1100px; display:none; animation:fadeInUp 0.7s ease;}
+#searchBar{
+    width:100%; 
+    max-width:520px; 
+    padding:12px; 
+    margin:12px 0 20px 0; 
+    border-radius:10px; 
+    background:#111; 
+    border:1px solid rgba(255,215,0,0.3); 
+    color:var(--white); 
+    outline:none; 
+    box-shadow:inset 0 0 12px rgba(255,215,0,0.2);
+}
+
+table{
+    width:100%; 
+    border-collapse:separate; 
+    border-spacing:0; 
+    margin-bottom:16px; 
+    display:none; 
+    border-radius:14px; 
+    overflow:hidden; 
+    box-shadow:0 0 25px rgba(0,0,0,0.8); 
+    animation:fadeInUp 0.7s ease, slideInLeft 0.6s ease;
+    transition:all 0.3s ease;
+}
+table tr{transition:all 0.3s ease;}
+table tr:hover{transform:translateX(5px); background:#1f1f1f; box-shadow:0 0 12px rgba(255,215,0,0.2);}
+@keyframes slideInLeft{from{transform:translateX(-30px);opacity:0}to{transform:translateX(0);opacity:1}}
+
+th,td{
+    padding:14px 16px;
+    text-align:left;
+    border-bottom:1px solid rgba(255,255,255,0.07);
+}
+th{
+    background:linear-gradient(90deg,var(--gold-dark),var(--gold));
+    color:var(--black);
+    font-weight:700;
+}
+tr:nth-child(even){background:#101010}
+
+.linha-selecionavel{cursor:pointer;transition:all .2s ease}
+.linha-selecionavel.selecionado{
+    background:var(--gold)!important;
+    color:var(--black);
+    font-weight:700;
+    box-shadow:0 0 12px var(--hover-shadow);
+    animation:selectGlow 1s ease infinite alternate;
+}
+@keyframes selectGlow{
+    0%{box-shadow:0 0 20px rgba(255,215,0,0.5);} 
+    100%{box-shadow:0 0 32px rgba(255,215,0,0.8);}
+}
+
+.painel-gravidade{display:flex; flex-wrap:wrap; gap:14px; margin:14px 0; justify-content:center;}
+.btn-gravidade{
+    background:var(--bg-dark); 
+    color:var(--gold); 
+    border:2px solid var(--gold); 
+    padding:12px 18px; 
+    border-radius:10px; 
+    font-weight:700; 
+    cursor:pointer; 
+    transition:all 0.3s ease;
+}
+.btn-gravidade:hover{
+    background:var(--gold); 
+    color:var(--black); 
+    transform:scale(1.08);
+}
+.btn-gravidade.selecionado{
+    background:var(--gold); 
+    color:var(--black); 
+    box-shadow:0 0 20px rgba(255,215,0,0.6); 
+    animation:selectGlow 1s ease infinite alternate;
+}
+
+#calcBtn,#copiarBtn{
+    margin:10px 8px 28px 0;
+    padding:12px 16px;
+    border-radius:10px;
+    border:none;
+    cursor:pointer;
+    font-weight:700;
+    background:var(--gold-dark);
+    color:var(--black);
+    box-shadow:0 0 18px var(--hover-shadow);
+    transition:all 0.25s ease;
+}
+#calcBtn:hover,#copiarBtn:hover{
+    transform:scale(1.05); 
+    background:var(--gold);
+}
+#copiarBtn.success{background:#3ac47d;color:#000;}
+
+#template{
+    width:100%; 
+    max-width:980px; 
+    height:380px; 
+    background:#111; 
+    border:2px solid rgba(255,215,0,0.15); 
+    padding:18px; 
+    color:var(--white); 
+    border-radius:12px; 
+    display:block; 
+    resize:none; 
+    font-family:monospace; 
+    font-size:14px; 
+    line-height:1.8; 
+    white-space:pre-wrap; 
+    box-shadow:inset 0 0 14px rgba(255,215,0,0.2); 
+    animation:fadeInUp 0.7s ease;
+}
+
+.footer{
+    margin-top:28px;
+    color:rgba(255,215,0,0.6);
+    font-size:14px;
+    text-align:center;
+}
+@media(max-width:640px){
+    #telaInicial h1{font-size:1.7rem}
+    #template{height:280px}
+}
+</style>
+</head>
+<body>
+<button id="btnVoltar">← Voltar</button>
+<div id="telaInicial">
+    <h1>Outagamie Sheriff's County</h1>
+    <h2>OCSO — Registros e Serviços</h2>
+    <div class="painel-botoes">
+        <button id="btnMulta">MULTA</button>
+        <button id="btnPrisao">PRISÃO</button>
+        <button id="btnApreensao">APREENSÃO</button>
+    </div>
+    <p style="color:rgba(255,215,0,0.85);margin-top:12px;font-weight:600">Feito por: TURZIM 🎭</p>
+</div>
+
+<div class="container" id="mainContent">
+    <input id="searchBar" placeholder="Pesquisar serviço..." type="text"/>
+    <table id="planilha">
+      <!-- MULTAS -->
+      <tr class="linha-selecionavel" data-tipo="multa"><td>Dirigir sem seguro 🚗</td></tr>
+      <tr class="linha-selecionavel" data-tipo="multa"><td>Emplacamento fictício 🏷️</td></tr>
+      <tr class="linha-selecionavel" data-tipo="multa"><td>Uso não autorizado de emplacamento 911 🚨</td></tr>
+      <tr class="linha-selecionavel" data-tipo="multa"><td>Excesso de velocidade 1–10 MPH ⚡</td></tr>
+      <tr class="linha-selecionavel" data-tipo="multa"><td>Excesso de velocidade 11–19 MPH ⚡⚡</td></tr>
+      <tr class="linha-selecionavel" data-tipo="multa"><td>Grave excesso de velocidade 20+ MPH ⚡⚡⚡</td></tr>
+      <tr class="linha-selecionavel" data-tipo="multa"><td>Conduzir abaixo do limite mínimo ⬇️</td></tr>
+      <tr class="linha-selecionavel" data-tipo="multa"><td>Transitar entre faixas imprudentemente ↔️</td></tr>
+      <tr class="linha-selecionavel" data-tipo="multa"><td>Curva ilegal ou insegura ↪️</td></tr>
+      <tr class="linha-selecionavel" data-tipo="multa"><td>Retorno ilegal 🔄</td></tr>
+      <tr class="linha-selecionavel" data-tipo="multa"><td>Falha ao sinalizar ⚠️</td></tr>
+      <tr class="linha-selecionavel" data-tipo="multa"><td>Não ceder passagem ao tráfego contrário ⛔</td></tr>
+      <tr class="linha-selecionavel" data-tipo="multa"><td>Não ceder passagem/parar para veículos de emergência 🚓</td></tr>
+
+      <!-- PRISÃO -->
+      <tr class="linha-selecionavel" data-tipo="prisao"><td>Agressão 👊</td></tr>
+      <tr class="linha-selecionavel" data-tipo="prisao"><td>Agressão a um oficial 👮</td></tr>
+      <tr class="linha-selecionavel" data-tipo="prisao"><td>Agressão a servidor público 🏢</td></tr>
+      <tr class="linha-selecionavel" data-tipo="prisao"><td>Agressão armada 🔫</td></tr>
+      <tr class="linha-selecionavel" data-tipo="prisao"><td>Agressão veicular 🚘</td></tr>
+      <tr class="linha-selecionavel" data-tipo="prisao"><td>Lesão corporal 🤕</td></tr>
+      <tr class="linha-selecionavel" data-tipo="prisao"><td>Lesão corporal grave ⚕️</td></tr>
+      <tr class="linha-selecionavel" data-tipo="prisao"><td>Homicídio culposo ☠️</td></tr>
+      <tr class="linha-selecionavel" data-tipo="prisao"><td>Homicídio doloso 💀</td></tr>
+      <tr class="linha-selecionavel" data-tipo="prisao"><td>Tentativa de homicídio ⚔️</td></tr>
+      <tr class="linha-selecionavel" data-tipo="prisao"><td>Violência doméstica 🏠</td></tr>
+      <tr class="linha-selecionavel" data-tipo="prisao"><td>Sequestro ⛓️</td></tr>
+      <tr class="linha-selecionavel" data-tipo="prisao"><td>Abuso infantil 🧸</td></tr>
+      <tr class="linha-selecionavel" data-tipo="prisao"><td>Violência infantil 👶</td></tr>
+      <tr class="linha-selecionavel" data-tipo="prisao"><td>Cárcere privado 🏚️</td></tr>
+      <tr class="linha-selecionavel" data-tipo="prisao"><td>Assédio 😡</td></tr>
+      <tr class="linha-selecionavel" data-tipo="prisao"><td>Stalking 👁️</td></tr>
+      <tr class="linha-selecionavel" data-tipo="prisao"><td>Crueldade ou abuso aos animais 🐾</td></tr>
+      <tr class="linha-selecionavel" data-tipo="prisao"><td>Posse de substâncias ilegais 💊</td></tr>
+
+      <!-- APREENSÃO -->
+      <tr class="linha-selecionavel" data-tipo="apreensao"><td>Não parar na placa de pare 🛑</td></tr>
+      <tr class="linha-selecionavel" data-tipo="apreensao"><td>Não parar em sinais vermelhos 🔴</td></tr>
+      <tr class="linha-selecionavel" data-tipo="apreensao"><td>Não parar em cruzamentos ferroviários 🚂</td></tr>
+      <tr class="linha-selecionavel" data-tipo="apreensao"><td>Ultrapassagem ilegal ↗️</td></tr>
+      <tr class="linha-selecionavel" data-tipo="apreensao"><td>Uso irregular de luz alta 💡</td></tr>
+      <tr class="linha-selecionavel" data-tipo="apreensao"><td>Off-road ao redor da cidade 🏞️</td></tr>
+      <tr class="linha-selecionavel" data-tipo="apreensao"><td>Estacionamento ilegal 🚫🅿️</td></tr>
+      <tr class="linha-selecionavel" data-tipo="apreensao"><td>Bloquear hidrante 🚒</td></tr>
+      <tr class="linha-selecionavel" data-tipo="apreensao"><td>Seguir veículos de emergência 🚑</td></tr>
+      <tr class="linha-selecionavel" data-tipo="apreensao"><td>Distância insegura do veículo à frente ↔️</td></tr>
+      <tr class="linha-selecionavel" data-tipo="apreensao"><td>Intenção criminosa veicular 💥</td></tr>
+      <tr class="linha-selecionavel" data-tipo="apreensao"><td>Distração ao dirigir 📱</td></tr>
+      <tr class="linha-selecionavel" data-tipo="apreensao"><td>Dirigir na contra-mão ↩️</td></tr>
+      <tr class="linha-selecionavel" data-tipo="apreensao"><td>Velocidade imprudente ⚡</td></tr>
+      <tr class="linha-selecionavel" data-tipo="apreensao"><td>Aceleração imprudente 🏎️</td></tr>
+      <tr class="linha-selecionavel" data-tipo="apreensao"><td>Parada irregular ⛔</td></tr>
+      <tr class="linha-selecionavel" data-tipo="apreensao"><td>Marcha a ré irregular ↩️🚘</td></tr>
+      <tr class="linha-selecionavel" data-tipo="apreensao"><td>Uso de pneus impróprios em pista seca 🛞</td></tr>
+      <tr class="linha-selecionavel" data-tipo="apreensao"><td>Uso de pneus impróprios em pista molhada 🌧️🛞</td></tr>
+      <tr class="linha-selecionavel" data-tipo="apreensao"><td>Operar trailer sem licença 🚛</td></tr>
+      <tr class="linha-selecionavel" data-tipo="apreensao"><td>Operar trailer sem registro 📝</td></tr>
+    </table>
+
+    <div class="painel-gravidade">
+        <button class="btn-gravidade" data-grau="Leve">Leve</button>
+        <button class="btn-gravidade" data-grau="Médio">Médio</button>
+        <button class="btn-gravidade" data-grau="Grave">Grave</button>
+        <button class="btn-gravidade" data-grau="Severa">Severa</button>
+    </div>
+
+    <div>
+        <button id="calcBtn">Gerar Relatório</button>
+        <button id="copiarBtn">📋 Copiar Template</button>
+    </div>
+    <textarea id="template" readonly></textarea>
+</div>
+
+<div class="footer">© 2025 Turzim e GVNVRP — Todos os direitos reservados.</div>
+
+<script>
+const valores={Leve:3750,Médio:7500,Grave:11200,Severa:15000};
+
+document.getElementById('btnMulta').addEventListener('click',()=>openMain('multa'));
+document.getElementById('btnPrisao').addEventListener('click',()=>openMain('prisao'));
+document.getElementById('btnApreensao').addEventListener('click',()=>openMain('apreensao'));
+document.getElementById('btnVoltar').addEventListener('click',()=>location.reload());
+
+function openMain(tipo){
+    document.getElementById('telaInicial').style.display='none';
+    document.getElementById('mainContent').style.display='block';
+    document.getElementById('planilha').style.display='table';
+    document.getElementById('searchBar').style.display='block';
+
+    document.querySelectorAll('#planilha tr.linha-selecionavel').forEach(row=>{
+        row.style.display=row.dataset.tipo===tipo?'table-row':'none';
+    });
+
+    document.getElementById('searchBar').addEventListener('input',e=>{
+        const term=e.target.value.toLowerCase();
+        document.querySelectorAll('.linha-selecionavel').forEach(row=>{
+            const visible=row.cells[0].textContent.toLowerCase().includes(term);
+            row.style.display=visible?'table-row':'none';
+        });
+    });
+
+    document.querySelectorAll('.linha-selecionavel').forEach(row=>{
+        row.addEventListener('click',()=>row.classList.toggle('selecionado'));
+    });
+
+    document.querySelectorAll('.btn-gravidade').forEach(btn=>{
+        btn.addEventListener('click',()=>btn.classList.toggle('selecionado'));
+    });
+
+    document.getElementById('calcBtn').addEventListener('click',()=>{
+        const selecionados=[...document.querySelectorAll('#planilha tr.selecionado')].map(r=>r.cells[0].textContent);
+        const gravidade=[...document.querySelectorAll('.btn-gravidade.selecionado')].map(b=>b.dataset.grau).join(', ');
+        const valorTotal=gravidade.split(', ').reduce((sum,g)=>sum+(valores[g]||0),0);
+        const texto=`Multa Gerada, OCSO :OCSO:\nData, Hora: 00/00/00 | 00h\n\nNome & NI: Fulano | NI 000\nCondutor: @fulano de tal\n\nGrau De Infração:\n${gravidade.split(', ').map(g=>`[ ] ${g}`).join(' ')}\n\nValor: ${valorTotal}\nDescrição:\ndescreva aqui.\n\nStatus Da Multa: :red_pontinhol:\n\nPlaca do veículo:\nFoto do veiculo:\nPontos retirados da CNH: 00`;
+        document.getElementById('template').value=texto;
+    });
+
+    document.getElementById('copiarBtn').addEventListener('click',()=>{
+        const template=document.getElementById('template');
+        template.select();
+        document.execCommand('copy');
+        document.getElementById('copiarBtn').classList.add('success');
+        setTimeout(()=>document.getElementById('copiarBtn').classList.remove('success'),1200);
+    });
+}
+</script>
+</body>
+</html>
